@@ -1,0 +1,81 @@
+/* =========================================================
+   FONDO OFICIAL REMBEASTUDIO (Paleta extraída del Logo)
+   ========================================================= */
+
+body {
+    position: relative;
+    min-height: 100vh;
+    margin: 0;
+    padding: 16px;
+    font-family: "Montserrat", sans-serif;
+    color: #f8fafc;
+    background-color: #0b192c;
+    background-image:
+        /* Destellos y estrellas en Oro Arena, Turquesa, Blanco y Rosa Pastel */
+        radial-gradient(2px 2px at 8% 14%, #ffffff, transparent),
+        radial-gradient(2.5px 2.5px at 18% 28%, #38bdf8, transparent),
+        radial-gradient(2px 2px at 26% 10%, #dfb46b, transparent),
+        radial-gradient(2px 2px at 34% 22%, #ffffff, transparent),
+        radial-gradient(3px 3px at 44% 12%, #1fa2c4, transparent),
+        radial-gradient(2px 2px at 52% 26%, #e88ca5, transparent),
+        radial-gradient(2px 2px at 61% 9%, #dfb46b, transparent),
+        radial-gradient(2.5px 2.5px at 70% 19%, #ffffff, transparent),
+        radial-gradient(2px 2px at 88% 14%, #e88ca5, transparent),
+        radial-gradient(2px 2px at 94% 32%, #dfb46b, transparent),
+        radial-gradient(2px 2px at 12% 62%, #38bdf8, transparent),
+        radial-gradient(2px 2px at 24% 78%, #ffffff, transparent),
+        radial-gradient(2px 2px at 76% 72%, #e88ca5, transparent),
+        radial-gradient(2.5px 2.5px at 91% 66%, #dfb46b, transparent),
+
+        /* Nebulosa izquierda: Turquesa Cerúleo y Cian (Letra R superior del logo) */
+        radial-gradient(circle at 12% 25%, rgba(31, 162, 196, 0.28) 0%, rgba(19, 49, 92, 0.14) 34%, transparent 62%),
+        radial-gradient(circle at 6% 85%, rgba(56, 189, 248, 0.24) 0%, rgba(31, 162, 196, 0.08) 36%, transparent 62%),
+
+        /* Nebulosa derecha: Rosa Pastel y Oro Arena (Lazo, trompeta y destellos del logo) */
+        radial-gradient(circle at 88% 22%, rgba(232, 140, 165, 0.24) 0%, rgba(223, 180, 107, 0.12) 36%, transparent 62%),
+        radial-gradient(circle at 92% 84%, rgba(223, 180, 107, 0.20) 0%, rgba(232, 140, 165, 0.12) 36%, transparent 62%),
+
+        /* Base degradada en Azul Marino Profundo del logo */
+        linear-gradient(180deg, #081220 0%, #13315c 52%, #0e2240 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+/* Resplandor ambiental del lado izquierdo (Turquesa del logo) */
+.Luz-Ambiental-rem {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 440px;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 15% 40%, rgba(31, 162, 196, 0.30) 0%, transparent 24%),
+        radial-gradient(circle at 8% 68%, rgba(56, 189, 248, 0.28) 0%, transparent 26%),
+        radial-gradient(circle at 24% 88%, rgba(223, 180, 107, 0.14) 0%, transparent 24%);
+    filter: blur(20px);
+    animation: pulsoAuraRem 7s ease-in-out infinite alternate;
+}
+
+@keyframes pulsoAuraRem {
+    0% { opacity: 0.78; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.05); }
+}
+
+/* Resplandor ambiental del lado derecho (Rosa pastel y Oro arena del logo) */
+.Luz-Ambiental-beaco {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 460px;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 82% 24%, rgba(232, 140, 165, 0.26) 0%, transparent 32%),
+        radial-gradient(circle at 88% 76%, rgba(244, 180, 197, 0.22) 0%, transparent 30%),
+        radial-gradient(circle at 72% 18%, rgba(223, 180, 107, 0.20) 0%, transparent 26%);
+    filter: blur(18px);
+}
+
