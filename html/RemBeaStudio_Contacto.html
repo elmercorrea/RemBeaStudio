@@ -3,18 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RemBeaStudio</title>
+    <meta name="description" content="Cuéntanos tu proyecto. Escríbenos por WhatsApp o correo y recibe una propuesta a medida con descuento de primer cliente.">
+    <meta name="theme-color" content="#060d19">
+    <title>Contacto | RemBeaStudio</title>
     <link rel="stylesheet" href="../css/RemBeaStudio_Principal.css">
     <link rel="stylesheet" href="../css/Diseño_Fondo.css">
-    <link rel="icon" href="../imagenes/favicon (1).ico" sizes="any">
+    <link rel="icon" href="../imagenes/favicon%20(1).ico" sizes="any">
     <link rel="stylesheet" href="../css/Tipografia.css">
 </head>
 <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
     <div class="Luz-Ambiental-rem" aria-hidden="true"></div>
     <div class="Luz-Ambiental-beaco" aria-hidden="true"></div>
 
+    <div class="promo-bar" role="note">
+        <span class="promo-destello" aria-hidden="true">&#10022;</span>
+        <span><strong>Oferta de primer cliente:</strong> <span class="js-pct">20</span>% de descuento en tu primer proyecto.</span>
+        <a href="RemBeaStudio_Servicios.html#cotizador-interactivo">Ver mi precio</a>
+    </div>
+
     <header class="site-header">
-        <a href="RemBeaStudio_Contacto.html" title="reinicio de la pagina de contacto">
+        <a href="RemBeaStudio_Principal.html" title="Ir a la página de inicio">
             <div class="Cuadrado">
                 <img class="site-logo" src="../imagenes/Logo.png" alt="Logo de RemBeaStudio">
                 <svg class="logo_destellos" viewBox="0 0 100 100" aria-hidden="true">
@@ -31,8 +41,260 @@
             <ul>
                 <li><a href="RemBeaStudio_Principal.html" title="Ir a la página de inicio">Inicio</a></li>
                 <li><a href="RemBeaStudio_Servicios.html" title="Ir a la página de servicios">Servicios</a></li>
-                <li><a href="RemBeaStudio_Contacto.html" title="Ir a la página de contacto">Contacto</a></li>
+                <li><a href="RemBeaStudio_Contacto.html" aria-current="page" title="Ir a la página de contacto">Contacto</a></li>
                 <li><a href="https://github.com/elmercorrea/UniRed-" target="_blank" rel="noopener noreferrer" title="Ir a la página de GitHub">GitHub</a></li>
             </ul>
         </nav>
     </header>
+
+    <main class="Contenedor_Principal" id="contenido">
+
+        <!-- 1. HERO -->
+        <section class="hero">
+            <div class="hero-contenido hero-servicios">
+                <span class="Insignia_Hero">&#10022; Hablemos de tu proyecto</span>
+                <h2>Cuéntanos tu idea y te respondemos con una propuesta a tu medida.</h2>
+                <p>Escríbenos por el formulario, por WhatsApp o por correo. No necesitas saber de tecnología: con que nos cuentes qué quieres lograr, nosotros nos encargamos del resto.</p>
+            </div>
+        </section>
+
+        <!-- 2. FORMULARIO + CANALES -->
+        <section class="contacto-grid" aria-label="Formulario y canales de contacto">
+
+            <div class="formulario-box">
+                <header class="seccion-header">
+                    <div>
+                        <span class="subtitulo-seccion">Formulario directo</span>
+                        <h2 id="titulo-form">Cuéntanos qué necesitas</h2>
+                        <p>Al enviarlo se abre WhatsApp o tu correo con el mensaje ya escrito.</p>
+                    </div>
+                </header>
+
+                <!-- Se muestra si vienes del cotizador (URL o sesión) -->
+                <div class="cotizacion-traida" id="cotizacionTraida" hidden>
+                    <div class="cotizacion-traida-top">
+                        <strong>Traemos tu cotización del simulador</strong>
+                        <button type="button" class="btn-limpiar" id="btnQuitarCotizacion">Quitar</button>
+                    </div>
+                    <p id="cotizacionTexto"></p>
+                    <span class="badge-descuento">-<span class="js-pct">20</span>% primer cliente incluido</span>
+                </div>
+
+                <form id="formContacto" novalidate>
+                    <div class="campos-fila">
+                        <div class="campo">
+                            <label for="nombre">Tu nombre</label>
+                            <input type="text" id="nombre" name="nombre" autocomplete="name" required minlength="2" maxlength="80" placeholder="Ej. Laura Gómez">
+                        </div>
+                        <div class="campo">
+                            <label for="contacto">Correo o WhatsApp</label>
+                            <input type="text" id="contacto" name="contacto" autocomplete="email" required maxlength="120" placeholder="tucorreo@ejemplo.com o +57 300 000 0000">
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="servicios">Servicios de interés</label>
+                        <input type="text" id="servicios" name="servicios" maxlength="300" placeholder="Ej. Landing page, base de datos, diseño…">
+                        <small>Puedes editarlo o dejarlo vacío si aún no lo tienes claro.</small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="mensaje">Cuéntanos tu proyecto</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" required minlength="10" maxlength="1200" placeholder="¿Qué quieres lograr? ¿Tienes fecha límite? ¿Ya tienes algo hecho?"></textarea>
+                    </div>
+
+                    <div class="acciones-form">
+                        <button type="submit" class="btn-primario" id="btnEnviarWhatsapp">Enviar por WhatsApp &rarr;</button>
+                        <button type="button" class="btn-secundario" id="btnEnviarCorreo">Enviar por correo</button>
+                    </div>
+
+                    <p class="estado-envio" id="estadoEnvio" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <aside class="canales" aria-label="Otros canales de contacto">
+                <a class="canal" id="canalWhatsapp" href="#" target="_blank" rel="noopener noreferrer">
+                    <span class="canal-icono" aria-hidden="true">&#9993;</span>
+                    <span class="canal-texto">
+                        <strong>WhatsApp</strong>
+                        <span>Es la forma más rápida de hablar con nosotros.</span>
+                    </span>
+                </a>
+
+                <div class="canal">
+                    <a href="#" id="canalCorreo" style="display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none;flex:1;min-width:0;">
+                        <span class="canal-icono" aria-hidden="true">@</span>
+                        <span class="canal-texto">
+                            <strong>Correo</strong>
+                            <span id="canalCorreoTexto">Para propuestas con más detalle.</span>
+                        </span>
+                    </a>
+                    <button type="button" class="btn-copiar" id="btnCopiarCorreo" title="Copiar dirección de correo">Copiar</button>
+                </div>
+
+                <a class="canal" href="https://github.com/elmercorrea/UniRed-" target="_blank" rel="noopener noreferrer">
+                    <span class="canal-icono" aria-hidden="true">&lt;/&gt;</span>
+                    <span class="canal-texto">
+                        <strong>GitHub</strong>
+                        <span>Mira cómo trabajamos en proyectos reales.</span>
+                    </span>
+                </a>
+
+                <div class="canal-oferta">
+                    <strong>-<span class="js-pct">20</span>% en tu primer proyecto</strong>
+                    <span>¿Aún no tienes un precio? Arma tu paquete en el cotizador.</span>
+                    <a href="RemBeaStudio_Servicios.html#cotizador-interactivo" class="btn-primario">Ir al cotizador</a>
+                </div>
+            </aside>
+        </section>
+
+        <!-- 3. PREGUNTAS FRECUENTES -->
+        <section aria-labelledby="titulo-faq">
+            <header class="seccion-header">
+                <div>
+                    <span class="subtitulo-seccion">Antes de escribir</span>
+                    <h2 id="titulo-faq">Preguntas frecuentes</h2>
+                </div>
+            </header>
+
+            <div class="faq">
+                <details>
+                    <summary>¿Cómo funciona el descuento de primer cliente?</summary>
+                    <p>Se aplica automáticamente en el cotizador sobre tu primer proyecto. Las condiciones exactas te las confirmamos por escrito en la propuesta.</p>
+                </details>
+                <details>
+                    <summary>¿El precio del cotizador es el precio final?</summary>
+                    <p>Es un estimado. El precio cerrado lo definimos contigo después de entender bien el alcance de tu proyecto.</p>
+                </details>
+                <details>
+                    <summary>¿Necesito saber de tecnología para empezar?</summary>
+                    <p>No. Cuéntanos qué quieres lograr con tus palabras y nosotros traducimos eso a una solución concreta.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-marca">
+            <strong>RemBeaStudio</strong>
+            <span>Arquitectura Web &amp; Ingeniería de Datos</span>
+        </div>
+        <nav class="footer-links" aria-label="Enlaces del pie de página">
+            <a href="RemBeaStudio_Principal.html">Inicio</a>
+            <a href="RemBeaStudio_Servicios.html">Servicios</a>
+            <a href="RemBeaStudio_Contacto.html">Contacto</a>
+            <a href="https://github.com/elmercorrea/UniRed-" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+        <p class="footer-copy">&copy; 2026 RemBeaStudio. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // ==================== CONFIGURACIÓN ====================
+        const TELEFONO_STUDIO = '573000000000';            // WhatsApp con código de país, sin "+"
+        const CORREO_STUDIO = 'contacto@tudominio.com';    // CAMBIA por tu correo real
+        const DESCUENTO = 0.20;
+
+        const form = document.getElementById('formContacto');
+        const estado = document.getElementById('estadoEnvio');
+        const campoServicios = document.getElementById('servicios');
+        const cajaCotizacion = document.getElementById('cotizacionTraida');
+        const textoCotizacion = document.getElementById('cotizacionTexto');
+        const fmt = new Intl.NumberFormat('en-US');
+
+        document.querySelectorAll('.js-pct').forEach(el => {
+            el.textContent = String(Math.round(DESCUENTO * 100));
+        });
+
+        // ---------- Canales ----------
+        const mensajeBase = 'Hola RemBeaStudio, me gustaría recibir asesoría para un proyecto.';
+        document.getElementById('canalWhatsapp').href =
+            `https://wa.me/${TELEFONO_STUDIO}?text=${encodeURIComponent(mensajeBase)}`;
+        document.getElementById('canalCorreo').href = `mailto:${CORREO_STUDIO}`;
+        document.getElementById('canalCorreoTexto').textContent = CORREO_STUDIO;
+
+        // Botón para copiar correo al portapapeles
+        const btnCopiarCorreo = document.getElementById('btnCopiarCorreo');
+        btnCopiarCorreo.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(CORREO_STUDIO);
+                btnCopiarCorreo.textContent = '¡Copiado!';
+                setTimeout(() => { btnCopiarCorreo.textContent = 'Copiar'; }, 2000);
+            } catch {
+                btnCopiarCorreo.textContent = CORREO_STUDIO;
+            }
+        });
+
+        // ---------- Datos que llegan desde el cotizador (URL o sesión) ----------
+        const params = new URLSearchParams(window.location.search);
+        let guardada = null;
+        try {
+            guardada = JSON.parse(sessionStorage.getItem('rembea_cotizacion'));
+        } catch {
+            guardada = null;
+        }
+
+        let serviciosTraidos = (params.get('servicios') || (guardada && guardada.servicios) || '').slice(0, 300).trim();
+        let promedioTraido = Number(params.get('promedio') || (guardada && guardada.promedio) || 0);
+        let promedioValido = Number.isFinite(promedioTraido) && promedioTraido > 0 && promedioTraido < 100000;
+
+        if (serviciosTraidos) {
+            campoServicios.value = serviciosTraidos;
+            textoCotizacion.textContent = promedioValido
+                ? `${serviciosTraidos}. Promedio estimado: ~$${fmt.format(promedioTraido)} USD.`
+                : serviciosTraidos;
+            cajaCotizacion.hidden = false;
+        }
+
+        document.getElementById('btnQuitarCotizacion').addEventListener('click', () => {
+            serviciosTraidos = '';
+            promedioTraido = 0;
+            promedioValido = false;
+            campoServicios.value = '';
+            cajaCotizacion.hidden = true;
+            sessionStorage.removeItem('rembea_cotizacion');
+        });
+
+        // ---------- Construcción del mensaje ----------
+        function construirMensaje() {
+            const d = new FormData(form);
+            const lineas = [
+                `Hola RemBeaStudio, soy ${d.get('nombre').trim()}.`,
+                `Contacto: ${d.get('contacto').trim()}`
+            ];
+            const servicios = d.get('servicios').trim();
+            if (servicios) lineas.push(`Servicios de interés: ${servicios}`);
+            if (serviciosTraidos && promedioValido) {
+                lineas.push(`Promedio del cotizador: ~$${fmt.format(promedioTraido)} USD (incluye ${Math.round(DESCUENTO * 100)}% de primer cliente)`);
+            }
+            lineas.push('', `Mi proyecto: ${d.get('mensaje').trim()}`);
+            return lineas.join('\n');
+        }
+
+        function formularioValido() {
+            estado.classList.remove('error');
+            if (form.checkValidity()) return true;
+            form.reportValidity();
+            estado.classList.add('error');
+            estado.textContent = 'Por favor completa tu nombre, un medio de contacto y una breve descripción de tu proyecto.';
+            return false;
+        }
+
+        // ---------- Envío por WhatsApp ----------
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            if (!formularioValido()) return;
+            const url = `https://wa.me/${TELEFONO_STUDIO}?text=${encodeURIComponent(construirMensaje())}`;
+            window.open(url, '_blank', 'noopener');
+            estado.textContent = 'Abrimos WhatsApp con tu mensaje listo. Solo falta que le des a enviar.';
+        });
+
+        // ---------- Envío por correo ----------
+        document.getElementById('btnEnviarCorreo').addEventListener('click', () => {
+            if (!formularioValido()) return;
+            const asunto = 'Consulta de proyecto - RemBeaStudio';
+            window.location.href = `mailto:${CORREO_STUDIO}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(construirMensaje())}`;
+            estado.textContent = 'Se abrió tu aplicación de correo con el mensaje listo para enviar.';
+        });
+    </script>
+</body>
+</html>

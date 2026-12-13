@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="RemBeaStudio: desarrollo web a medida, bases de datos y diseño UI/UX. Código limpio, datos seguros y descuento para tu primer proyecto.">
-    <meta name="theme-color" content="#0b192c">
+    <meta name="theme-color" content="#060d19">
     <title>RemBeaStudio | Arquitectura Web &amp; Ingeniería de Datos</title>
     <link rel="stylesheet" href="../css/RemBeaStudio_Principal.css">
     <link rel="stylesheet" href="../css/Diseño_Fondo.css">
@@ -73,10 +73,10 @@
                     </div>
                     <pre class="terminal-codigo"><code><span class="c-gold">-- Arquitectura escalable a medida</span>
 <span class="c-cyan">CREATE TABLE</span> proyectos_activos (
-  id <span class="c-rose">SERIAL PRIMARY KEY</span>,
+  id <span class="c-violet">SERIAL PRIMARY KEY</span>,
   plataforma <span class="c-white">VARCHAR(100)</span> <span class="c-cyan">NOT NULL</span>,
   enfoque <span class="c-gold">'Mobile-First'</span>,
-  estado <span class="c-cyan">'En producción'</span>
+  estado <span class="c-emerald">'En producción'</span>
 );</code></pre>
                     <div class="terminal-estado">
                         <span class="estado-pulso" aria-hidden="true"></span>
@@ -134,21 +134,21 @@
             </header>
 
             <div class="servicios-rapidos">
-                <a class="servicio-rapido" href="RemBeaStudio_Servicios.html#catalogo-de-servicios">
+                <a class="servicio-rapido" href="RemBeaStudio_Servicios.html#cotizador-interactivo">
                     <span class="servicio-icono" aria-hidden="true">&lt;/&gt;</span>
                     <h3>Programación web &amp; apps</h3>
                     <p>Desde una landing page rápida hasta sistemas con inicio de sesión y roles.</p>
                     <span class="servicio-precio" data-base="90">Desde <s></s> <strong></strong> USD</span>
                 </a>
 
-                <a class="servicio-rapido" href="RemBeaStudio_Servicios.html#catalogo-de-servicios">
+                <a class="servicio-rapido" href="RemBeaStudio_Servicios.html#cotizador-interactivo">
                     <span class="servicio-icono" aria-hidden="true">{ DB }</span>
                     <h3>Bases de datos &amp; flujos</h3>
                     <p>Ordena tu información, migra tus hojas de Excel y automatiza reportes.</p>
                     <span class="servicio-precio" data-base="120">Desde <s></s> <strong></strong> USD</span>
                 </a>
 
-                <a class="servicio-rapido" href="RemBeaStudio_Servicios.html#catalogo-de-servicios">
+                <a class="servicio-rapido" href="RemBeaStudio_Servicios.html#cotizador-interactivo">
                     <span class="servicio-icono" aria-hidden="true">&#10022;</span>
                     <h3>Diseño UI/UX &amp; identidad</h3>
                     <p>Interfaces modernas, responsivas y una identidad visual coherente.</p>
@@ -244,7 +244,7 @@
     </footer>
 
     <script>
-        // Debe ser el mismo valor que en RemBeaStudio_Servicios.html
+        // Debe ser el mismo valor que en RemBeaStudio_Servicios.html y RemBeaStudio_Contacto.html
         const DESCUENTO = 0.20;
 
         const fmt = new Intl.NumberFormat('en-US');
@@ -260,7 +260,6 @@
             el.querySelector('strong').textContent = `$${fmt.format(Math.round(base * (1 - DESCUENTO)))}`;
         });
 
-        // Aparición suave al hacer scroll
         if ('IntersectionObserver' in window && !sinMovimiento) {
             const elementos = document.querySelectorAll('.servicio-rapido, .tarjeta-proyecto, .cta-banner, .marquee');
             const observador = new IntersectionObserver(entradas => {

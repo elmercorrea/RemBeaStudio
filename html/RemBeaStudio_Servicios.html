@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Programación web, bases de datos y diseño UI/UX a la medida. Calcula un presupuesto estimado al instante con el cotizador de RemBeaStudio.">
-    <meta name="theme-color" content="#0b192c">
+    <meta name="theme-color" content="#060d19">
     <title>Servicios &amp; Cotizador | RemBeaStudio</title>
     <link rel="stylesheet" href="../css/RemBeaStudio_Principal.css">
     <link rel="stylesheet" href="../css/Diseño_Fondo.css">
@@ -117,6 +117,9 @@
                             <li>Python / APIs</li>
                             <li>Mobile-First</li>
                         </ul>
+                        <button type="button" class="btn-link js-preseleccionar" data-modulo="Landing Page / Web Corporativa">
+                            Agregar al cotizador &rarr;
+                        </button>
                     </div>
                 </article>
 
@@ -135,6 +138,9 @@
                             <li>SQLite</li>
                             <li>Automatización Python</li>
                         </ul>
+                        <button type="button" class="btn-link js-preseleccionar" data-modulo="Base de Datos Estructurada + Migración">
+                            Agregar al cotizador &rarr;
+                        </button>
                     </div>
                 </article>
 
@@ -153,6 +159,9 @@
                             <li>Prototipado UI/UX</li>
                             <li>Identidad visual</li>
                         </ul>
+                        <button type="button" class="btn-link js-preseleccionar" data-modulo="Diseño UI/UX & Identidad Visual">
+                            Agregar al cotizador &rarr;
+                        </button>
                     </div>
                 </article>
             </div>
@@ -203,7 +212,7 @@
                         </label>
 
                         <label class="opcion-check">
-                            <input type="checkbox" value="Diseño UI/UX &amp; Identidad Visual" data-min="80" data-max="150">
+                            <input type="checkbox" value="Diseño UI/UX & Identidad Visual" data-min="80" data-max="150">
                             <div class="opcion-info">
                                 <strong>Diseño UI/UX &amp; Identidad Visual</strong>
                                 <span>Prototipo completo, paleta de colores y recursos gráficos.</span>
@@ -307,9 +316,7 @@
 
     <script>
         // ==================== CONFIGURACIÓN ====================
-        // WhatsApp con código de país y sin "+" (ej. 573101234567)
-        const TELEFONO_STUDIO = '573000000000';
-        // Descuento de primer cliente (0.20 = 20%). Cámbialo aquí y se actualiza toda la página.
+        const TELEFONO_STUDIO = '573000000000'; // WhatsApp con código de país y sin "+"
         const DESCUENTO = 0.20;
 
         const checkboxes = document.querySelectorAll('#listaOpciones input[type="checkbox"]');
@@ -329,10 +336,8 @@
         const linkWhatsapp = texto => `https://wa.me/${TELEFONO_STUDIO}?text=${encodeURIComponent(texto)}`;
         const pctTexto = String(Math.round(DESCUENTO * 100));
 
-        // Porcentaje de descuento en todos los textos de la página
         document.querySelectorAll('.js-pct').forEach(el => { el.textContent = pctTexto; });
 
-        // Precio por módulo y tarjeta de oferta del hero
         checkboxes.forEach(cb => {
             const destino = cb.closest('.opcion-check').querySelector('.opcion-precio');
             const viejo = document.createElement('s');
@@ -341,11 +346,11 @@
             nuevo.textContent = `desde $${fmt.format(conDescuento(Number(cb.dataset.min)))}`;
             destino.append(viejo, nuevo);
         });
+
         const minLanding = Number(checkboxes[0].dataset.min);
         document.getElementById('heroPrecioViejo').textContent = `$${fmt.format(minLanding)}`;
         document.getElementById('heroPrecioNuevo').textContent = `$${fmt.format(conDescuento(minLanding))}`;
 
-        // Número que "cuenta" hasta el nuevo valor
         let mostrado = 0;
         let animacion;
         function animarPrecio(hasta) {
@@ -394,6 +399,7 @@
                 detalleSeleccion.textContent = `Selecciona uno o más módulos y verás tu precio con ${pctTexto}% de descuento.`;
                 btnWhatsapp.href = linkWhatsapp('Hola RemBeaStudio, me gustaría recibir asesoría para un proyecto. Soy primer cliente.');
                 btnFormCotizar.href = 'RemBeaStudio_Contacto.html';
+                sessionStorage.removeItem('rembea_cotizacion');
                 return;
             }
 
@@ -418,10 +424,30 @@
             });
 
             const entrega = nivelUrgencia.options[nivelUrgencia.selectedIndex].text;
-            const mensaje = `Hola RemBeaStudio, usé el cotizador web y soy primer cliente:\n- Servicios: ${seleccionados.join(', ')}\n- Entrega: ${entrega}\n- Promedio con ${pctTexto}% de descuento: ~$${fmt.format(promedio)} USD (rango $${fmt.format(minFinal)} - $${fmt.format(maxFinal)} USD)\nMe gustaría conversar sobre mi proyecto.`;
+            const resumenServicios = seleccionados.join(', ');
+            const mensaje = `Hola RemBeaStudio, usé el cotizador web y soy primer cliente:\n- Servicios: ${resumenServicios}\n- Entrega: ${entrega}\n- Promedio con ${pctTexto}% de descuento: ~$${fmt.format(promedio)} USD (rango $${fmt.format(minFinal)} - $${fmt.format(maxFinal)} USD)\nMe gustaría conversar sobre mi proyecto.`;
+
             btnWhatsapp.href = linkWhatsapp(mensaje);
-            btnFormCotizar.href = `RemBeaStudio_Contacto.html?servicios=${encodeURIComponent(seleccionados.join(', '))}&promedio=${promedio}`;
+            btnFormCotizar.href = `RemBeaStudio_Contacto.html?servicios=${encodeURIComponent(resumenServicios)}&promedio=${promedio}`;
+
+            // Guarda en sesión por si navega a Contacto desde el menú superior
+            sessionStorage.setItem('rembea_cotizacion', JSON.stringify({
+                servicios: resumenServicios,
+                promedio
+            }));
         }
+
+        // Atajo desde las tarjetas del catálogo hacia el cotizador
+        document.querySelectorAll('.js-preseleccionar').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const nombreModulo = btn.dataset.modulo;
+                checkboxes.forEach(cb => {
+                    if (cb.value === nombreModulo) cb.checked = true;
+                });
+                actualizarCotizacion();
+                document.getElementById('cotizador-interactivo').scrollIntoView({ behavior: sinMovimiento ? 'auto' : 'smooth' });
+            });
+        });
 
         checkboxes.forEach(cb => cb.addEventListener('change', actualizarCotizacion));
         nivelUrgencia.addEventListener('change', actualizarCotizacion);
@@ -432,7 +458,6 @@
         });
         actualizarCotizacion();
 
-        // ==================== APARICIÓN SUAVE AL HACER SCROLL ====================
         if ('IntersectionObserver' in window && !sinMovimiento) {
             const elementos = document.querySelectorAll('.tarjeta-proyecto, .pasos li, .cotizador-box, .cta-banner, .marquee');
             const observador = new IntersectionObserver(entradas => {
