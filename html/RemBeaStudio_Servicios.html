@@ -3,20 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RemBeaStudio</title>
+    <meta name="description" content="Programación web, bases de datos y diseño UI/UX a la medida. Calcula un presupuesto estimado al instante con el cotizador de RemBeaStudio.">
+    <meta name="theme-color" content="#0b192c">
+    <title>Servicios &amp; Cotizador | RemBeaStudio</title>
     <link rel="stylesheet" href="../css/RemBeaStudio_Principal.css">
     <link rel="stylesheet" href="../css/Diseño_Fondo.css">
-    <link rel="icon" href="../imagenes/favicon (1).ico" sizes="any">
+    <link rel="icon" href="../imagenes/favicon%20(1).ico" sizes="any">
     <link rel="stylesheet" href="../css/Tipografia.css">
 </head>
 <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
     <div class="Luz-Ambiental-rem" aria-hidden="true"></div>
     <div class="Luz-Ambiental-beaco" aria-hidden="true"></div>
 
+    <div class="promo-bar" role="note">
+        <span class="promo-destello" aria-hidden="true">&#10022;</span>
+        <span><strong>Oferta de primer cliente:</strong> <span class="js-pct">20</span>% de descuento en tu primer proyecto.</span>
+        <a href="#cotizador-interactivo">Ver mi precio</a>
+    </div>
+
     <header class="site-header">
-        <a href="RemBeaStudio_Servicios.html" title="reinicio de la pagina de servicios">
+        <a href="RemBeaStudio_Principal.html" title="Ir a la página de inicio">
             <div class="Cuadrado">
-                <img class="site-logo" src="../imagenes/Logo.jpg" alt="Logo de RemBeaStudio">
+                <img class="site-logo" src="../imagenes/Logo.png" alt="Logo de RemBeaStudio">
                 <svg class="logo_destellos" viewBox="0 0 100 100" aria-hidden="true">
                     <path class="Estrella_Rem" d="M12 6 L14 11 L19 13 L14 15 L12 20 L10 15 L5 13 L10 11 Z"/>
                     <path class="Estrella-Bea" d="M88 80 L90 85 L95 87 L90 89 L88 94 L86 89 L81 87 L86 85 Z"/>
@@ -30,9 +40,416 @@
         <nav class="navegacion" aria-label="Navegación principal">
             <ul>
                 <li><a href="RemBeaStudio_Principal.html" title="Ir a la página de inicio">Inicio</a></li>
-                <li><a href="RemBeaStudio_Servicios.html" title="Ir a la página de servicios">Servicios</a></li>
+                <li><a href="RemBeaStudio_Servicios.html" aria-current="page" title="Ir a la página de servicios">Servicios</a></li>
                 <li><a href="RemBeaStudio_Contacto.html" title="Ir a la página de contacto">Contacto</a></li>
                 <li><a href="https://github.com/elmercorrea/UniRed-" target="_blank" rel="noopener noreferrer" title="Ir a la página de GitHub">GitHub</a></li>
             </ul>
         </nav>
     </header>
+
+    <main class="Contenedor_Principal" id="contenido">
+
+        <!-- 1. HERO -->
+        <section class="hero hero-brillo">
+            <div class="hero-grid">
+                <div class="hero-contenido">
+                    <span class="Insignia_Hero">&#10022; Catálogo técnico &amp; cotizador interactivo</span>
+                    <h2>Tu sitio, tu sistema y tu marca: listos para crecer, a un precio que sí puedes pagar.</h2>
+                    <p>Código, datos y diseño hechos a la medida de tu negocio. Arma tu paquete y mira tu <strong>presupuesto al instante</strong>, con descuento por ser nuestro primer cliente.</p>
+                    <div class="Hero_acciones">
+                        <a href="#cotizador-interactivo" class="btn-primario btn-pulso">Calcular mi presupuesto &darr;</a>
+                        <a href="RemBeaStudio_Contacto.html" class="btn-secundario">Hablar directo con nosotros</a>
+                    </div>
+                </div>
+
+                <aside class="hero-oferta" aria-label="Oferta para primer cliente">
+                    <span class="oferta-etiqueta">Oferta primer cliente</span>
+                    <div class="oferta-pct">-<span class="js-pct">20</span>%</div>
+                    <p class="oferta-texto">en tu primer proyecto, sin letra pequeña.</p>
+                    <div class="oferta-ejemplo">
+                        <span>Landing page desde</span>
+                        <span class="oferta-precios">
+                            <s id="heroPrecioViejo">$90</s>
+                            <strong id="heroPrecioNuevo">$72</strong>
+                            <small>USD</small>
+                        </span>
+                    </div>
+                    <a href="#cotizador-interactivo" class="btn-primario">Aprovechar descuento</a>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Tecnologías -->
+        <div class="marquee" aria-label="Tecnologías con las que trabajamos">
+            <div class="marquee-pista">
+                <ul>
+                    <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Python</li><li>APIs REST</li><li>PostgreSQL</li><li>MySQL</li><li>SQLite</li><li>UI/UX</li><li>Mobile-First</li>
+                </ul>
+                <ul aria-hidden="true">
+                    <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Python</li><li>APIs REST</li><li>PostgreSQL</li><li>MySQL</li><li>SQLite</li><li>UI/UX</li><li>Mobile-First</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 2. CATÁLOGO -->
+        <section id="catalogo-de-servicios" aria-labelledby="titulo-catalogo">
+            <header class="seccion-header">
+                <div>
+                    <span class="subtitulo-seccion">¿Qué construimos?</span>
+                    <h2 id="titulo-catalogo">Áreas de especialidad</h2>
+                    <p>Todo optimizado para velocidad, seguridad y compatibilidad total con celulares.</p>
+                </div>
+            </header>
+
+            <div class="lista-proyectos">
+                <article class="tarjeta-proyecto">
+                    <div class="proyecto-banner banner-unired">
+                        <span class="badge-tipo">01 &bull; Desarrollo</span>
+                        <span class="badge-repo">Web &amp; Sistemas</span>
+                        <div class="mockup-texto" aria-hidden="true">&lt;/&gt; Código</div>
+                    </div>
+                    <div class="proyecto-cuerpo">
+                        <h3>Programación web &amp; apps</h3>
+                        <p class="proyecto-sub">Sitios rápidos, paneles administrativos y plataformas a medida.</p>
+                        <p>Creamos desde páginas informativas ultra ligeras hasta sistemas completos tipo ERP, reservas o portales con inicio de sesión y roles de usuario.</p>
+                        <ul aria-label="Tecnologías">
+                            <li>HTML5 / CSS3 / JS</li>
+                            <li>Python / APIs</li>
+                            <li>Mobile-First</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="tarjeta-proyecto">
+                    <div class="proyecto-banner banner-erp">
+                        <span class="badge-tipo">02 &bull; Datos</span>
+                        <span class="badge-repo">SQL &amp; Automatización</span>
+                        <div class="mockup-texto" aria-hidden="true">{ DB }</div>
+                    </div>
+                    <div class="proyecto-cuerpo">
+                        <h3>Bases de datos &amp; flujos</h3>
+                        <p class="proyecto-sub">Ordena tu información y automatiza tareas repetitivas.</p>
+                        <p>Modelado de bases de datos relacionales seguras, migración desde hojas de Excel desordenadas, consultas rápidas y reportes automáticos.</p>
+                        <ul aria-label="Tecnologías">
+                            <li>PostgreSQL / MySQL</li>
+                            <li>SQLite</li>
+                            <li>Automatización Python</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="tarjeta-proyecto">
+                    <div class="proyecto-banner banner-diseno">
+                        <span class="badge-tipo">03 &bull; Diseño</span>
+                        <span class="badge-repo">UI/UX &amp; Identidad</span>
+                        <div class="mockup-texto" aria-hidden="true">&#10022; Diseño</div>
+                    </div>
+                    <div class="proyecto-cuerpo">
+                        <h3>Diseño UI/UX &amp; identidad visual</h3>
+                        <p class="proyecto-sub">Interfaces atractivas, modernas y pensadas para el usuario.</p>
+                        <p>Prototipado visual limpio, identidad gráfica digital, diseño responsivo adaptable a cualquier pantalla y optimización visual ligera.</p>
+                        <ul aria-label="Servicios de diseño">
+                            <li>Diseño responsivo</li>
+                            <li>Prototipado UI/UX</li>
+                            <li>Identidad visual</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. COTIZADOR -->
+        <section id="cotizador-interactivo" class="cotizador-box" aria-labelledby="titulo-cotizador">
+            <header class="seccion-header">
+                <div>
+                    <span class="subtitulo-seccion">Simulador rápido</span>
+                    <span class="badge-descuento">-<span class="js-pct">20</span>% primer cliente</span>
+                    <h2 id="titulo-cotizador">Calcula el promedio de tu proyecto</h2>
+                    <p>Marca los módulos que necesitas y verás un rango estimado al instante.</p>
+                </div>
+            </header>
+
+            <div class="cotizador-grid">
+                <!-- Opciones -->
+                <div class="cotizador-opciones" id="listaOpciones">
+                    <fieldset class="grupo-opciones">
+                        <legend class="sr-only">Módulos del proyecto</legend>
+
+                        <label class="opcion-check">
+                            <input type="checkbox" value="Landing Page / Web Corporativa" data-min="90" data-max="160">
+                            <div class="opcion-info">
+                                <strong>Landing Page / Web Corporativa</strong>
+                                <span>Diseño responsivo rápido, catálogo y contacto directo.</span>
+                            </div>
+                            <div class="opcion-lado"><span class="opcion-tag">Web</span><span class="opcion-precio"></span></div>
+                        </label>
+
+                        <label class="opcion-check">
+                            <input type="checkbox" value="Sistema Web a Medida / Panel Admin" data-min="280" data-max="520">
+                            <div class="opcion-info">
+                                <strong>Sistema Web a Medida / Panel Admin</strong>
+                                <span>Login de usuarios, gestión interna, inventarios o reservas.</span>
+                            </div>
+                            <div class="opcion-lado"><span class="opcion-tag">Sistema</span><span class="opcion-precio"></span></div>
+                        </label>
+
+                        <label class="opcion-check">
+                            <input type="checkbox" value="Base de Datos Estructurada + Migración" data-min="120" data-max="240">
+                            <div class="opcion-info">
+                                <strong>Base de Datos Estructurada</strong>
+                                <span>Diseño SQL seguro, respaldos y limpieza de datos.</span>
+                            </div>
+                            <div class="opcion-lado"><span class="opcion-tag">Datos</span><span class="opcion-precio"></span></div>
+                        </label>
+
+                        <label class="opcion-check">
+                            <input type="checkbox" value="Diseño UI/UX &amp; Identidad Visual" data-min="80" data-max="150">
+                            <div class="opcion-info">
+                                <strong>Diseño UI/UX &amp; Identidad Visual</strong>
+                                <span>Prototipo completo, paleta de colores y recursos gráficos.</span>
+                            </div>
+                            <div class="opcion-lado"><span class="opcion-tag">Diseño</span><span class="opcion-precio"></span></div>
+                        </label>
+                    </fieldset>
+
+                    <div class="urgencia-selector">
+                        <label for="nivelUrgencia"><strong>Tiempo de entrega deseado:</strong></label>
+                        <select id="nivelUrgencia">
+                            <option value="1" selected>Estándar (3 a 5 semanas)</option>
+                            <option value="1.2">Prioritario / Express (+20%)</option>
+                            <option value="0.9">Flexible / Por fases (-10%)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Resumen -->
+                <aside class="cotizador-resumen">
+                    <span class="badge-tipo">Estimación en tiempo real</span>
+                    <h3>Promedio sugerido</h3>
+                    <div class="precio-bloque">
+                        <s class="precio-original" id="precioOriginal" hidden></s>
+                        <div class="precio-display" id="rangoPrecio">$0 USD</div>
+                    </div>
+                    <p class="ahorro" id="ahorroTexto" hidden></p>
+                    <p class="precio-nota" id="detalleSeleccion" aria-live="polite">
+                        Selecciona uno o más módulos para calcular el promedio aproximado.
+                    </p>
+
+                    <div class="resumen-lista" id="resumenChips"></div>
+
+                    <div class="resumen-acciones">
+                        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primario" id="btnWhatsappCotizar">
+                            Enviar promedio por WhatsApp &rarr;
+                        </a>
+                        <a href="RemBeaStudio_Contacto.html" class="btn-secundario" id="btnFormCotizar">
+                            Cotizar por formulario
+                        </a>
+                        <button type="button" class="btn-limpiar" id="btnLimpiar" hidden>Limpiar selección</button>
+                    </div>
+                    <p class="precio-aviso">Incluye tu descuento de primer cliente. Valores referenciales: el precio final depende del alcance acordado.</p>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 4. PROCESO -->
+        <section aria-labelledby="titulo-proceso">
+            <header class="seccion-header">
+                <div>
+                    <span class="subtitulo-seccion">Cómo trabajamos</span>
+                    <h2 id="titulo-proceso">De la idea a la entrega en cuatro pasos</h2>
+                </div>
+            </header>
+            <ol class="pasos">
+                <li>
+                    <h3>Conversamos</h3>
+                    <p>Nos cuentas qué necesitas y revisamos qué módulos encajan.</p>
+                </li>
+                <li>
+                    <h3>Propuesta</h3>
+                    <p>Recibes alcance, tiempo y precio cerrado por escrito.</p>
+                </li>
+                <li>
+                    <h3>Desarrollo con avances</h3>
+                    <p>Te mostramos versiones funcionales para ajustar a tiempo.</p>
+                </li>
+                <li>
+                    <h3>Entrega y soporte</h3>
+                    <p>Publicamos tu proyecto y te acompañamos con los primeros ajustes.</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- 5. CTA -->
+        <section class="cta-banner">
+            <div class="cta-texto">
+                <h2>¿Tienes una idea que no encaja en las opciones?</h2>
+                <p>Cuéntanos tu caso y armamos una propuesta personalizada.</p>
+            </div>
+            <div class="cta-botones">
+                <a href="RemBeaStudio_Contacto.html" class="btn-primario">Escribirnos</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-marca">
+            <strong>RemBeaStudio</strong>
+            <span>Arquitectura Web &amp; Ingeniería de Datos</span>
+        </div>
+        <nav class="footer-links" aria-label="Enlaces del pie de página">
+            <a href="RemBeaStudio_Principal.html">Inicio</a>
+            <a href="RemBeaStudio_Servicios.html">Servicios</a>
+            <a href="RemBeaStudio_Contacto.html">Contacto</a>
+            <a href="https://github.com/elmercorrea/UniRed-" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+        <p class="footer-copy">&copy; 2026 RemBeaStudio. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // ==================== CONFIGURACIÓN ====================
+        // WhatsApp con código de país y sin "+" (ej. 573101234567)
+        const TELEFONO_STUDIO = '573000000000';
+        // Descuento de primer cliente (0.20 = 20%). Cámbialo aquí y se actualiza toda la página.
+        const DESCUENTO = 0.20;
+
+        const checkboxes = document.querySelectorAll('#listaOpciones input[type="checkbox"]');
+        const nivelUrgencia = document.getElementById('nivelUrgencia');
+        const rangoPrecio = document.getElementById('rangoPrecio');
+        const precioOriginal = document.getElementById('precioOriginal');
+        const ahorroTexto = document.getElementById('ahorroTexto');
+        const detalleSeleccion = document.getElementById('detalleSeleccion');
+        const resumenChips = document.getElementById('resumenChips');
+        const btnWhatsapp = document.getElementById('btnWhatsappCotizar');
+        const btnFormCotizar = document.getElementById('btnFormCotizar');
+        const btnLimpiar = document.getElementById('btnLimpiar');
+
+        const fmt = new Intl.NumberFormat('en-US');
+        const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const conDescuento = n => Math.round(n * (1 - DESCUENTO));
+        const linkWhatsapp = texto => `https://wa.me/${TELEFONO_STUDIO}?text=${encodeURIComponent(texto)}`;
+        const pctTexto = String(Math.round(DESCUENTO * 100));
+
+        // Porcentaje de descuento en todos los textos de la página
+        document.querySelectorAll('.js-pct').forEach(el => { el.textContent = pctTexto; });
+
+        // Precio por módulo y tarjeta de oferta del hero
+        checkboxes.forEach(cb => {
+            const destino = cb.closest('.opcion-check').querySelector('.opcion-precio');
+            const viejo = document.createElement('s');
+            viejo.textContent = `$${fmt.format(Number(cb.dataset.min))}`;
+            const nuevo = document.createElement('strong');
+            nuevo.textContent = `desde $${fmt.format(conDescuento(Number(cb.dataset.min)))}`;
+            destino.append(viejo, nuevo);
+        });
+        const minLanding = Number(checkboxes[0].dataset.min);
+        document.getElementById('heroPrecioViejo').textContent = `$${fmt.format(minLanding)}`;
+        document.getElementById('heroPrecioNuevo').textContent = `$${fmt.format(conDescuento(minLanding))}`;
+
+        // Número que "cuenta" hasta el nuevo valor
+        let mostrado = 0;
+        let animacion;
+        function animarPrecio(hasta) {
+            cancelAnimationFrame(animacion);
+            const desde = mostrado;
+            mostrado = hasta;
+            const pintar = n => { rangoPrecio.textContent = n === 0 ? '$0 USD' : `~$${fmt.format(n)} USD`; };
+            if (sinMovimiento || desde === hasta) { pintar(hasta); return; }
+            const inicio = performance.now();
+            const duracion = 450;
+            const paso = ahora => {
+                const t = Math.min((ahora - inicio) / duracion, 1);
+                const suave = 1 - Math.pow(1 - t, 3);
+                pintar(Math.round(desde + (hasta - desde) * suave));
+                if (t < 1) animacion = requestAnimationFrame(paso);
+            };
+            animacion = requestAnimationFrame(paso);
+        }
+
+        function actualizarCotizacion() {
+            let totalMin = 0;
+            let totalMax = 0;
+            const seleccionados = [];
+
+            checkboxes.forEach(cb => {
+                const tarjeta = cb.closest('.opcion-check');
+                tarjeta.classList.toggle('seleccionada', cb.checked);
+                if (cb.checked) {
+                    totalMin += Number(cb.dataset.min);
+                    totalMax += Number(cb.dataset.max);
+                    seleccionados.push(cb.value);
+                }
+            });
+
+            const factor = Number(nivelUrgencia.value);
+            totalMin = Math.round(totalMin * factor);
+            totalMax = Math.round(totalMax * factor);
+
+            resumenChips.replaceChildren();
+            btnLimpiar.hidden = seleccionados.length === 0;
+
+            if (seleccionados.length === 0) {
+                animarPrecio(0);
+                precioOriginal.hidden = true;
+                ahorroTexto.hidden = true;
+                detalleSeleccion.textContent = `Selecciona uno o más módulos y verás tu precio con ${pctTexto}% de descuento.`;
+                btnWhatsapp.href = linkWhatsapp('Hola RemBeaStudio, me gustaría recibir asesoría para un proyecto. Soy primer cliente.');
+                btnFormCotizar.href = 'RemBeaStudio_Contacto.html';
+                return;
+            }
+
+            const promedioOriginal = Math.round((totalMin + totalMax) / 2);
+            const minFinal = conDescuento(totalMin);
+            const maxFinal = conDescuento(totalMax);
+            const promedio = conDescuento(promedioOriginal);
+            const ahorro = promedioOriginal - promedio;
+
+            animarPrecio(promedio);
+            precioOriginal.hidden = false;
+            precioOriginal.textContent = `~$${fmt.format(promedioOriginal)} USD`;
+            ahorroTexto.hidden = false;
+            ahorroTexto.textContent = `Ahorras ~$${fmt.format(ahorro)} USD con tu descuento de primer cliente`;
+            detalleSeleccion.textContent = `Rango estimado con descuento: entre $${fmt.format(minFinal)} y $${fmt.format(maxFinal)} USD.`;
+
+            seleccionados.forEach(item => {
+                const chip = document.createElement('span');
+                chip.className = 'chip-resumen';
+                chip.textContent = `✓ ${item}`;
+                resumenChips.appendChild(chip);
+            });
+
+            const entrega = nivelUrgencia.options[nivelUrgencia.selectedIndex].text;
+            const mensaje = `Hola RemBeaStudio, usé el cotizador web y soy primer cliente:\n- Servicios: ${seleccionados.join(', ')}\n- Entrega: ${entrega}\n- Promedio con ${pctTexto}% de descuento: ~$${fmt.format(promedio)} USD (rango $${fmt.format(minFinal)} - $${fmt.format(maxFinal)} USD)\nMe gustaría conversar sobre mi proyecto.`;
+            btnWhatsapp.href = linkWhatsapp(mensaje);
+            btnFormCotizar.href = `RemBeaStudio_Contacto.html?servicios=${encodeURIComponent(seleccionados.join(', '))}&promedio=${promedio}`;
+        }
+
+        checkboxes.forEach(cb => cb.addEventListener('change', actualizarCotizacion));
+        nivelUrgencia.addEventListener('change', actualizarCotizacion);
+        btnLimpiar.addEventListener('click', () => {
+            checkboxes.forEach(cb => { cb.checked = false; });
+            nivelUrgencia.value = '1';
+            actualizarCotizacion();
+        });
+        actualizarCotizacion();
+
+        // ==================== APARICIÓN SUAVE AL HACER SCROLL ====================
+        if ('IntersectionObserver' in window && !sinMovimiento) {
+            const elementos = document.querySelectorAll('.tarjeta-proyecto, .pasos li, .cotizador-box, .cta-banner, .marquee');
+            const observador = new IntersectionObserver(entradas => {
+                entradas.forEach(e => {
+                    if (!e.isIntersecting) return;
+                    const el = e.target;
+                    el.classList.add('visible');
+                    observador.unobserve(el);
+                    setTimeout(() => el.classList.remove('reveal', 'visible'), 800);
+                });
+            }, { threshold: 0.12 });
+            elementos.forEach((el, i) => {
+                el.classList.add('reveal');
+                el.style.transitionDelay = `${(i % 3) * 90}ms`;
+                observador.observe(el);
+            });
+        }
+    </script>
+</body>
+</html>
